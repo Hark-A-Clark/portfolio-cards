@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate compare</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+  /* stand-ins for the Squarespace theme variables the component reads */
+  :root {
+    --heading-font-font-family: "Young Serif", Georgia, serif;
+    --body-font-font-family: Roboto, system-ui, sans-serif;
+    --paragraphMediumColor: #182a39;
+    --siteBackgroundColor: hsla(186.67, 36%, 95.1%, 1);
+    --primary-button-rounded-border-top-left-radius: 45px;
+  }
+  body { margin: 0; background: var(--siteBackgroundColor); color: #182a39; font-family: var(--body-font-font-family); }
+  .page { max-width: 1180px; margin: 0 auto; padding: 40px clamp(16px, 4vw, 40px) 80px; }
+  climate-compare { margin-bottom: 32px; }
+</style>
+<script src="/climate-compare.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <!-- Placeholder copy. The real copy is in private/climate-copy.json. -->
+    <climate-compare region="us" src-base="/media/climate/">
+      <h3 slot="title">United States</h3>
+      <p slot="intro">Drag the divider to compare the two maps.</p>
+      <p slot="caption-a">Caption for the first city pair.</p>
+      <p slot="caption-b">Caption for the second city pair.</p>
+    </climate-compare>
+    <climate-compare region="world" src-base="/media/climate/">
+      <h3 slot="title">World</h3>
+      <p slot="intro">Drag the divider to compare the two maps.</p>
+      <p slot="caption-a">Caption for the city group.</p>
+    </climate-compare>
+  </main>
+</body>
+</html>

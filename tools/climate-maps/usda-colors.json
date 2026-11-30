@@ -1,0 +1,135 @@
+{
+ "source": "USDA-ARS PHZM 2023 ArcGIS web map e0bf0238451342c89735be4bef8cae3b, raster function \"PHZM Recolor\" attribute table",
+ "zones": [
+  {
+   "zone": "1a",
+   "label": "1a (-60 to -55 °F/-51.1 to -48.3 °C)",
+   "rgb": "#d6d6ff"
+  },
+  {
+   "zone": "1b",
+   "label": "1b (-55 to -50 °F/-48.3 to -45.6 °C)",
+   "rgb": "#c4c4f2"
+  },
+  {
+   "zone": "2a",
+   "label": "2a (-50 to -45 °F/-45.6 to -42.8 °C)",
+   "rgb": "#ababd9"
+  },
+  {
+   "zone": "2b",
+   "label": "2b (-45 to -40 °F/-42.8 to -40 °C)",
+   "rgb": "#ebb0eb"
+  },
+  {
+   "zone": "3a",
+   "label": "3a (-40 to -35 °F/-40 to -37.2 °C)",
+   "rgb": "#e091eb"
+  },
+  {
+   "zone": "3b",
+   "label": "3b (-35 to -30 °F/-37.2 to -34.4 °C)",
+   "rgb": "#cf7ddb"
+  },
+  {
+   "zone": "4a",
+   "label": "4a (-30 to -25 °F/-34.4 to -31.7 °C)",
+   "rgb": "#a66bff"
+  },
+  {
+   "zone": "4b",
+   "label": "4b (-25 to -20 °F/-31.7 to -28.9 °C)",
+   "rgb": "#5a75ed"
+  },
+  {
+   "zone": "5a",
+   "label": "5a (-20 to -15 °F/-28.9 to -26.1 °C)",
+   "rgb": "#73a1ff"
+  },
+  {
+   "zone": "5b",
+   "label": "5b (-15 to -10 °F/-26.1 to -23.3 °C)",
+   "rgb": "#5ec9e0"
+  },
+  {
+   "zone": "6a",
+   "label": "6a (-10 to -5 °F/-23.3 to -20.6 °C)",
+   "rgb": "#47ba47"
+  },
+  {
+   "zone": "6b",
+   "label": "6b (-5 to 0 °F/-20.6 to -17.8 °C)",
+   "rgb": "#78c756"
+  },
+  {
+   "zone": "7a",
+   "label": "7a (0 to 5 °F/-17.8 to -15 °C)",
+   "rgb": "#abd669"
+  },
+  {
+   "zone": "7b",
+   "label": "7b (5 to 10 °F/-15 to -12.2 °C)",
+   "rgb": "#cddb70"
+  },
+  {
+   "zone": "8a",
+   "label": "8a (10 to 15 °F/-12.2 to -9.4 °C)",
+   "rgb": "#edda85"
+  },
+  {
+   "zone": "8b",
+   "label": "8b (15 to 20 °F/-9.4 to -6.7 °C)",
+   "rgb": "#ebcb57"
+  },
+  {
+   "zone": "9a",
+   "label": "9a (20 to 25 °F/-6.7 to -3.9 °C)",
+   "rgb": "#dbb64f"
+  },
+  {
+   "zone": "9b",
+   "label": "9b (25 to 30 °F/-3.9 to -1.1 °C)",
+   "rgb": "#f5b678"
+  },
+  {
+   "zone": "10a",
+   "label": "10a (30 to 35 °F/-1.1 to 1.7 °C)",
+   "rgb": "#eb9c36"
+  },
+  {
+   "zone": "10b",
+   "label": "10b (35 to 40 °F/1.7 to 4.4 °C)",
+   "rgb": "#e6781e"
+  },
+  {
+   "zone": "11a",
+   "label": "11a (40 to 45 °F/4.4 to 7.2 °C)",
+   "rgb": "#e6561e"
+  },
+  {
+   "zone": "11b",
+   "label": "11b (45 to 50 °F/7.2 to 10 °C)",
+   "rgb": "#e88564"
+  },
+  {
+   "zone": "12a",
+   "label": "12a (50 to 55 °F/10 to 12.8 °C)",
+   "rgb": "#d4594e"
+  },
+  {
+   "zone": "12b",
+   "label": "12b (55 to 60 °F/12.8 to 15.6 °C)",
+   "rgb": "#b51228"
+  },
+  {
+   "zone": "13a",
+   "label": "13a (60 to 65 °F/15.6 to 18.3 °C)",
+   "rgb": "#962f1d"
+  },
+  {
+   "zone": "13b",
+   "label": "13b (65 to 70 °F/18.3 to 21.1 °C)",
+   "rgb": "#751a08"
+  }
+ ]
+}

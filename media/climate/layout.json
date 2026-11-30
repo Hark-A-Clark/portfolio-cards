@@ -1,0 +1,778 @@
+{
+ "credits": {
+  "usda": "Derived from USDA-ARS / Oregon State University PRISM 2023 Plant Hardiness Zone Map GIS data. Not the official USDA Plant Hardiness Zone Map.",
+  "koppen": "Beck et al. (2023), 1991–2020 Köppen-Geiger classification, 1 km, CC BY 4.0.",
+  "boundaries": "Natural Earth."
+ },
+ "us": {
+  "width": 1600,
+  "height": 1283,
+  "insets": [
+   {
+    "id": "alaska",
+    "label": "Alaska",
+    "x": 0.00625,
+    "y": 0.8004676539360873,
+    "w": 0.2875,
+    "h": 0.19173811379579112,
+    "usda": true
+   },
+   {
+    "id": "hawaii",
+    "label": "Hawaii",
+    "x": 0.3,
+    "y": 0.8004676539360873,
+    "w": 0.20625,
+    "h": 0.19173811379579112,
+    "usda": true
+   },
+   {
+    "id": "pr-usvi",
+    "label": "Puerto Rico & U.S. Virgin Islands",
+    "x": 0.5125,
+    "y": 0.8004676539360873,
+    "w": 0.2125,
+    "h": 0.19173811379579112,
+    "usda": true
+   },
+   {
+    "id": "guam-cnmi",
+    "label": "Guam & N. Mariana Islands",
+    "x": 0.73125,
+    "y": 0.8004676539360873,
+    "w": 0.125,
+    "h": 0.19173811379579112,
+    "usda": false
+   },
+   {
+    "id": "am-samoa",
+    "label": "American Samoa",
+    "x": 0.8625,
+    "y": 0.8004676539360873,
+    "w": 0.13125,
+    "h": 0.19173811379579112,
+    "usda": false
+   }
+  ],
+  "markers": [
+   {
+    "id": "tucson",
+    "name": "Tucson",
+    "pair": "a",
+    "usda": "9b",
+    "koppen": "BWh",
+    "flip": false,
+    "x": 0.21129,
+    "y": 0.55186
+   },
+   {
+    "id": "houston",
+    "name": "Houston",
+    "pair": "a",
+    "usda": "9b",
+    "koppen": "Cfa",
+    "flip": false,
+    "x": 0.52375,
+    "y": 0.65439
+   },
+   {
+    "id": "seattle",
+    "name": "Seattle",
+    "pair": "b",
+    "usda": "9a",
+    "koppen": "Csb",
+    "flip": false,
+    "x": 0.08937,
+    "y": 0.04935
+   },
+   {
+    "id": "charleston",
+    "name": "Charleston",
+    "pair": "b",
+    "usda": "9a",
+    "koppen": "Cfa",
+    "flip": true,
+    "x": 0.82959,
+    "y": 0.53115
+   }
+  ],
+  "legend": {
+   "usda": [
+    {
+     "zone": "1a",
+     "label": "1a (-60 to -55 °F/-51.1 to -48.3 °C)",
+     "color": "#d6d6ff"
+    },
+    {
+     "zone": "1b",
+     "label": "1b (-55 to -50 °F/-48.3 to -45.6 °C)",
+     "color": "#c4c4f2"
+    },
+    {
+     "zone": "2a",
+     "label": "2a (-50 to -45 °F/-45.6 to -42.8 °C)",
+     "color": "#ababd9"
+    },
+    {
+     "zone": "2b",
+     "label": "2b (-45 to -40 °F/-42.8 to -40 °C)",
+     "color": "#ebb0eb"
+    },
+    {
+     "zone": "3a",
+     "label": "3a (-40 to -35 °F/-40 to -37.2 °C)",
+     "color": "#e091eb"
+    },
+    {
+     "zone": "3b",
+     "label": "3b (-35 to -30 °F/-37.2 to -34.4 °C)",
+     "color": "#cf7ddb"
+    },
+    {
+     "zone": "4a",
+     "label": "4a (-30 to -25 °F/-34.4 to -31.7 °C)",
+     "color": "#a66bff"
+    },
+    {
+     "zone": "4b",
+     "label": "4b (-25 to -20 °F/-31.7 to -28.9 °C)",
+     "color": "#5a75ed"
+    },
+    {
+     "zone": "5a",
+     "label": "5a (-20 to -15 °F/-28.9 to -26.1 °C)",
+     "color": "#73a1ff"
+    },
+    {
+     "zone": "5b",
+     "label": "5b (-15 to -10 °F/-26.1 to -23.3 °C)",
+     "color": "#5ec9e0"
+    },
+    {
+     "zone": "6a",
+     "label": "6a (-10 to -5 °F/-23.3 to -20.6 °C)",
+     "color": "#47ba47"
+    },
+    {
+     "zone": "6b",
+     "label": "6b (-5 to 0 °F/-20.6 to -17.8 °C)",
+     "color": "#78c756"
+    },
+    {
+     "zone": "7a",
+     "label": "7a (0 to 5 °F/-17.8 to -15 °C)",
+     "color": "#abd669"
+    },
+    {
+     "zone": "7b",
+     "label": "7b (5 to 10 °F/-15 to -12.2 °C)",
+     "color": "#cddb70"
+    },
+    {
+     "zone": "8a",
+     "label": "8a (10 to 15 °F/-12.2 to -9.4 °C)",
+     "color": "#edda85"
+    },
+    {
+     "zone": "8b",
+     "label": "8b (15 to 20 °F/-9.4 to -6.7 °C)",
+     "color": "#ebcb57"
+    },
+    {
+     "zone": "9a",
+     "label": "9a (20 to 25 °F/-6.7 to -3.9 °C)",
+     "color": "#dbb64f"
+    },
+    {
+     "zone": "9b",
+     "label": "9b (25 to 30 °F/-3.9 to -1.1 °C)",
+     "color": "#f5b678"
+    },
+    {
+     "zone": "10a",
+     "label": "10a (30 to 35 °F/-1.1 to 1.7 °C)",
+     "color": "#eb9c36"
+    },
+    {
+     "zone": "10b",
+     "label": "10b (35 to 40 °F/1.7 to 4.4 °C)",
+     "color": "#e6781e"
+    },
+    {
+     "zone": "11a",
+     "label": "11a (40 to 45 °F/4.4 to 7.2 °C)",
+     "color": "#e6561e"
+    },
+    {
+     "zone": "11b",
+     "label": "11b (45 to 50 °F/7.2 to 10 °C)",
+     "color": "#e88564"
+    },
+    {
+     "zone": "12a",
+     "label": "12a (50 to 55 °F/10 to 12.8 °C)",
+     "color": "#d4594e"
+    },
+    {
+     "zone": "12b",
+     "label": "12b (55 to 60 °F/12.8 to 15.6 °C)",
+     "color": "#b51228"
+    },
+    {
+     "zone": "13a",
+     "label": "13a (60 to 65 °F/15.6 to 18.3 °C)",
+     "color": "#962f1d"
+    },
+    {
+     "zone": "13b",
+     "label": "13b (65 to 70 °F/18.3 to 21.1 °C)",
+     "color": "#751a08"
+    }
+   ],
+   "koppen": [
+    {
+     "code": "Af",
+     "name": "Rainforest",
+     "share": 0.0123,
+     "bg": "#f0fdfa",
+     "mark": "#0f766e",
+     "texture": "dots-sparse"
+    },
+    {
+     "code": "Am",
+     "name": "Monsoon",
+     "share": 0.0035,
+     "bg": "#ccfbf1",
+     "mark": "#0f766e",
+     "texture": "diag-right"
+    },
+    {
+     "code": "Aw",
+     "name": "Savannah",
+     "share": 0.0046,
+     "bg": "#99f6e4",
+     "mark": "#0f766e",
+     "texture": "none"
+    },
+    {
+     "code": "BWh",
+     "name": "Hot desert",
+     "share": 0.0282,
+     "bg": "#fef2f2",
+     "mark": "#b91c1c",
+     "texture": "none"
+    },
+    {
+     "code": "BWk",
+     "name": "Cold desert",
+     "share": 0.0234,
+     "bg": "#fee2e2",
+     "mark": "#b91c1c",
+     "texture": "diag-left"
+    },
+    {
+     "code": "BSh",
+     "name": "Hot steppe",
+     "share": 0.0201,
+     "bg": "#fecaca",
+     "mark": "#b91c1c",
+     "texture": "horizontal"
+    },
+    {
+     "code": "BSk",
+     "name": "Cold steppe",
+     "share": 0.1965,
+     "bg": "#fef2f2",
+     "mark": "#b91c1c",
+     "texture": "dots-dense"
+    },
+    {
+     "code": "Csa",
+     "name": "Hot-summer Mediterranean",
+     "share": 0.0172,
+     "bg": "#faf8f5",
+     "mark": "#5c4e40",
+     "texture": "vertical"
+    },
+    {
+     "code": "Csb",
+     "name": "Warm-summer Mediterranean",
+     "share": 0.0266,
+     "bg": "#f2ede6",
+     "mark": "#5c4e40",
+     "texture": "cross-hatch"
+    },
+    {
+     "code": "Cfa",
+     "name": "Humid subtropical",
+     "share": 0.2614,
+     "bg": "#f2ede6",
+     "mark": "#5c4e40",
+     "texture": "none"
+    },
+    {
+     "code": "Cfb",
+     "name": "Oceanic",
+     "share": 0.0066,
+     "bg": "#e4dbd0",
+     "mark": "#5c4e40",
+     "texture": "horizontal"
+    },
+    {
+     "code": "Dsa",
+     "name": "Dry-summer continental, hot",
+     "share": 0.0036,
+     "bg": "#fffbeb",
+     "mark": "#b45309",
+     "texture": "grid"
+    },
+    {
+     "code": "Dsb",
+     "name": "Dry-summer continental, warm",
+     "share": 0.0348,
+     "bg": "#fef3c7",
+     "mark": "#b45309",
+     "texture": "cross-hatch"
+    },
+    {
+     "code": "Dsc",
+     "name": "Dry-summer continental, cold",
+     "share": 0.0076,
+     "bg": "#fde68a",
+     "mark": "#b45309",
+     "texture": "vertical"
+    },
+    {
+     "code": "Dwa",
+     "name": "Dry-winter continental, hot",
+     "share": 0.0048,
+     "bg": "#fcd34d",
+     "mark": "#b45309",
+     "texture": "horizontal"
+    },
+    {
+     "code": "Dwb",
+     "name": "Dry-winter continental, warm",
+     "share": 0.0025,
+     "bg": "#fffbeb",
+     "mark": "#b45309",
+     "texture": "diag-left"
+    },
+    {
+     "code": "Dfa",
+     "name": "Hot-summer continental",
+     "share": 0.1548,
+     "bg": "#fde68a",
+     "mark": "#b45309",
+     "texture": "diag-right"
+    },
+    {
+     "code": "Dfb",
+     "name": "Warm-summer continental",
+     "share": 0.157,
+     "bg": "#fcd34d",
+     "mark": "#b45309",
+     "texture": "dots-sparse"
+    },
+    {
+     "code": "Dfc",
+     "name": "Subarctic",
+     "share": 0.0294,
+     "bg": "#fffbeb",
+     "mark": "#b45309",
+     "texture": "none"
+    },
+    {
+     "code": "ET",
+     "name": "Tundra",
+     "share": 0.0043,
+     "bg": "#f0f9ff",
+     "mark": "#0369a1",
+     "texture": "dots-sparse"
+    }
+   ],
+   "usdaNoData": true
+  }
+ },
+ "world": {
+  "width": 1600,
+  "height": 700,
+  "insets": [],
+  "markers": [
+   {
+    "id": "los-angeles",
+    "name": "Los Angeles",
+    "pair": "a",
+    "usda": "10b",
+    "koppen": "Csa",
+    "flip": false,
+    "x": 0.1986,
+    "y": 0.27405
+   },
+   {
+    "id": "valparaiso",
+    "name": "Valparaíso",
+    "pair": "a",
+    "usda": null,
+    "koppen": "Csb",
+    "flip": true,
+    "x": 0.31652,
+    "y": 0.82858
+   },
+   {
+    "id": "cape-town",
+    "name": "Cape Town",
+    "pair": "a",
+    "usda": null,
+    "koppen": "Csb",
+    "flip": false,
+    "x": 0.54699,
+    "y": 0.83538
+   },
+   {
+    "id": "perth",
+    "name": "Perth",
+    "pair": "a",
+    "usda": null,
+    "koppen": "Csa",
+    "flip": false,
+    "x": 0.79845,
+    "y": 0.82003
+   },
+   {
+    "id": "rome",
+    "name": "Rome",
+    "pair": "a",
+    "usda": null,
+    "koppen": "Csa",
+    "flip": false,
+    "x": 0.53042,
+    "y": 0.21511
+   }
+  ],
+  "legend": {
+   "usda": [
+    {
+     "zone": "1a",
+     "label": "1a (-60 to -55 °F/-51.1 to -48.3 °C)",
+     "color": "#d6d6ff"
+    },
+    {
+     "zone": "1b",
+     "label": "1b (-55 to -50 °F/-48.3 to -45.6 °C)",
+     "color": "#c4c4f2"
+    },
+    {
+     "zone": "2a",
+     "label": "2a (-50 to -45 °F/-45.6 to -42.8 °C)",
+     "color": "#ababd9"
+    },
+    {
+     "zone": "2b",
+     "label": "2b (-45 to -40 °F/-42.8 to -40 °C)",
+     "color": "#ebb0eb"
+    },
+    {
+     "zone": "3a",
+     "label": "3a (-40 to -35 °F/-40 to -37.2 °C)",
+     "color": "#e091eb"
+    },
+    {
+     "zone": "3b",
+     "label": "3b (-35 to -30 °F/-37.2 to -34.4 °C)",
+     "color": "#cf7ddb"
+    },
+    {
+     "zone": "4a",
+     "label": "4a (-30 to -25 °F/-34.4 to -31.7 °C)",
+     "color": "#a66bff"
+    },
+    {
+     "zone": "4b",
+     "label": "4b (-25 to -20 °F/-31.7 to -28.9 °C)",
+     "color": "#5a75ed"
+    },
+    {
+     "zone": "5a",
+     "label": "5a (-20 to -15 °F/-28.9 to -26.1 °C)",
+     "color": "#73a1ff"
+    },
+    {
+     "zone": "5b",
+     "label": "5b (-15 to -10 °F/-26.1 to -23.3 °C)",
+     "color": "#5ec9e0"
+    },
+    {
+     "zone": "6a",
+     "label": "6a (-10 to -5 °F/-23.3 to -20.6 °C)",
+     "color": "#47ba47"
+    },
+    {
+     "zone": "6b",
+     "label": "6b (-5 to 0 °F/-20.6 to -17.8 °C)",
+     "color": "#78c756"
+    },
+    {
+     "zone": "7a",
+     "label": "7a (0 to 5 °F/-17.8 to -15 °C)",
+     "color": "#abd669"
+    },
+    {
+     "zone": "7b",
+     "label": "7b (5 to 10 °F/-15 to -12.2 °C)",
+     "color": "#cddb70"
+    },
+    {
+     "zone": "8a",
+     "label": "8a (10 to 15 °F/-12.2 to -9.4 °C)",
+     "color": "#edda85"
+    },
+    {
+     "zone": "8b",
+     "label": "8b (15 to 20 °F/-9.4 to -6.7 °C)",
+     "color": "#ebcb57"
+    },
+    {
+     "zone": "9a",
+     "label": "9a (20 to 25 °F/-6.7 to -3.9 °C)",
+     "color": "#dbb64f"
+    },
+    {
+     "zone": "9b",
+     "label": "9b (25 to 30 °F/-3.9 to -1.1 °C)",
+     "color": "#f5b678"
+    },
+    {
+     "zone": "10a",
+     "label": "10a (30 to 35 °F/-1.1 to 1.7 °C)",
+     "color": "#eb9c36"
+    },
+    {
+     "zone": "10b",
+     "label": "10b (35 to 40 °F/1.7 to 4.4 °C)",
+     "color": "#e6781e"
+    },
+    {
+     "zone": "11a",
+     "label": "11a (40 to 45 °F/4.4 to 7.2 °C)",
+     "color": "#e6561e"
+    },
+    {
+     "zone": "11b",
+     "label": "11b (45 to 50 °F/7.2 to 10 °C)",
+     "color": "#e88564"
+    },
+    {
+     "zone": "12a",
+     "label": "12a (50 to 55 °F/10 to 12.8 °C)",
+     "color": "#d4594e"
+    },
+    {
+     "zone": "12b",
+     "label": "12b (55 to 60 °F/12.8 to 15.6 °C)",
+     "color": "#b51228"
+    },
+    {
+     "zone": "13a",
+     "label": "13a (60 to 65 °F/15.6 to 18.3 °C)",
+     "color": "#962f1d"
+    }
+   ],
+   "koppen": [
+    {
+     "code": "Af",
+     "name": "Rainforest",
+     "share": 0.0503,
+     "bg": "#f0fdfa",
+     "mark": "#0f766e",
+     "texture": "dots-sparse"
+    },
+    {
+     "code": "Am",
+     "name": "Monsoon",
+     "share": 0.0361,
+     "bg": "#ccfbf1",
+     "mark": "#0f766e",
+     "texture": "diag-right"
+    },
+    {
+     "code": "Aw",
+     "name": "Savannah",
+     "share": 0.1322,
+     "bg": "#99f6e4",
+     "mark": "#0f766e",
+     "texture": "none"
+    },
+    {
+     "code": "BWh",
+     "name": "Hot desert",
+     "share": 0.1595,
+     "bg": "#fef2f2",
+     "mark": "#b91c1c",
+     "texture": "none"
+    },
+    {
+     "code": "BWk",
+     "name": "Cold desert",
+     "share": 0.0388,
+     "bg": "#fee2e2",
+     "mark": "#b91c1c",
+     "texture": "diag-left"
+    },
+    {
+     "code": "BSh",
+     "name": "Hot steppe",
+     "share": 0.0637,
+     "bg": "#fecaca",
+     "mark": "#b91c1c",
+     "texture": "horizontal"
+    },
+    {
+     "code": "BSk",
+     "name": "Cold steppe",
+     "share": 0.0549,
+     "bg": "#fef2f2",
+     "mark": "#b91c1c",
+     "texture": "dots-dense"
+    },
+    {
+     "code": "Csa",
+     "name": "Hot-summer Mediterranean",
+     "share": 0.0125,
+     "bg": "#faf8f5",
+     "mark": "#5c4e40",
+     "texture": "vertical"
+    },
+    {
+     "code": "Csb",
+     "name": "Warm-summer Mediterranean",
+     "share": 0.0077,
+     "bg": "#f2ede6",
+     "mark": "#5c4e40",
+     "texture": "cross-hatch"
+    },
+    {
+     "code": "Cwa",
+     "name": "Dry-winter, hot summer",
+     "share": 0.0302,
+     "bg": "#e4dbd0",
+     "mark": "#5c4e40",
+     "texture": "dots-sparse"
+    },
+    {
+     "code": "Cwb",
+     "name": "Dry-winter, warm summer",
+     "share": 0.0116,
+     "bg": "#faf8f5",
+     "mark": "#5c4e40",
+     "texture": "diag-left"
+    },
+    {
+     "code": "Cfa",
+     "name": "Humid subtropical",
+     "share": 0.0466,
+     "bg": "#f2ede6",
+     "mark": "#5c4e40",
+     "texture": "none"
+    },
+    {
+     "code": "Cfb",
+     "name": "Oceanic",
+     "share": 0.0227,
+     "bg": "#e4dbd0",
+     "mark": "#5c4e40",
+     "texture": "horizontal"
+    },
+    {
+     "code": "Dsa",
+     "name": "Dry-summer continental, hot",
+     "share": 0.0028,
+     "bg": "#fffbeb",
+     "mark": "#b45309",
+     "texture": "grid"
+    },
+    {
+     "code": "Dsb",
+     "name": "Dry-summer continental, warm",
+     "share": 0.0062,
+     "bg": "#fef3c7",
+     "mark": "#b45309",
+     "texture": "cross-hatch"
+    },
+    {
+     "code": "Dsc",
+     "name": "Dry-summer continental, cold",
+     "share": 0.0119,
+     "bg": "#fde68a",
+     "mark": "#b45309",
+     "texture": "vertical"
+    },
+    {
+     "code": "Dwa",
+     "name": "Dry-winter continental, hot",
+     "share": 0.0079,
+     "bg": "#fcd34d",
+     "mark": "#b45309",
+     "texture": "horizontal"
+    },
+    {
+     "code": "Dwb",
+     "name": "Dry-winter continental, warm",
+     "share": 0.0127,
+     "bg": "#fffbeb",
+     "mark": "#b45309",
+     "texture": "diag-left"
+    },
+    {
+     "code": "Dwc",
+     "name": "Dry-winter continental, cold",
+     "share": 0.0206,
+     "bg": "#fef3c7",
+     "mark": "#b45309",
+     "texture": "dots-dense"
+    },
+    {
+     "code": "Dfa",
+     "name": "Hot-summer continental",
+     "share": 0.0176,
+     "bg": "#fde68a",
+     "mark": "#b45309",
+     "texture": "diag-right"
+    },
+    {
+     "code": "Dfb",
+     "name": "Warm-summer continental",
+     "share": 0.0754,
+     "bg": "#fcd34d",
+     "mark": "#b45309",
+     "texture": "dots-sparse"
+    },
+    {
+     "code": "Dfc",
+     "name": "Subarctic",
+     "share": 0.1108,
+     "bg": "#fffbeb",
+     "mark": "#b45309",
+     "texture": "none"
+    },
+    {
+     "code": "ET",
+     "name": "Tundra",
+     "share": 0.0503,
+     "bg": "#f0f9ff",
+     "mark": "#0369a1",
+     "texture": "dots-sparse"
+    },
+    {
+     "code": "EF",
+     "name": "Ice cap",
+     "share": 0.0131,
+     "bg": "#e0f2fe",
+     "mark": "#0369a1",
+     "texture": "none"
+    }
+   ],
+   "usdaNoData": true
+  }
+ }
+}

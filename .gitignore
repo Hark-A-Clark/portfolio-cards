@@ -4,3 +4,4 @@ raw/
 *.sb-*
 tools/headers.json
 private/
+.venv/
