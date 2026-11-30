@@ -118,7 +118,7 @@
     .top { clip-path: inset(0 calc(100% - var(--_pos)) 0 0); }
     .sides {
       display: flex; justify-content: space-between; gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 28px; /* room for pins on cities near the top edge (Seattle) */
     }
     .side {
       font: 600 clamp(.75rem, .6rem + .6cqw, .875rem)/1.2 var(--_body-font);
@@ -154,6 +154,7 @@
       box-shadow: 0 2px 8px rgba(24, 42, 57, .3), 0 0 0 2px #fff;
     }
     .handle svg { width: 22px; height: 22px; }
+    @container (max-width: 520px) { .handle { width: 36px; height: 36px; } .handle svg { width: 18px; height: 18px; } }
     .range:focus-visible ~ .divider .handle { outline: 3px solid var(--_accent); outline-offset: 3px; }
     .range {
       position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
@@ -176,30 +177,56 @@
     }
     @container (max-width: 520px) { .inset span { display: none; } }
 
-    /* city markers */
+    /* connector arcs between cities that share a zone */
+    .arcs {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .arcs path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+    .arcs .halo { stroke: #fff; stroke-width: 5px; stroke-opacity: .85; }
+    .arcs .line { stroke: var(--_text); stroke-width: 2px; }
+    .arcs .line[data-style="b"] { stroke-dasharray: 6 5; }
+
+    /* city pins: the tip of the pin sits on the city */
     .marker {
       position: absolute;
-      transform: translate(-50%, -50%);
-      width: 12px; height: 12px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      background: var(--_text);
-      box-shadow: 0 0 0 1px var(--_text);
+      width: 0; height: 0;
       pointer-events: none;
-      z-index: 2;
+      z-index: 5; /* above the divider, so a label is never hidden by the handle */
     }
-    .marker[data-pair="b"] { background: #fff; border: 3px solid var(--_text); box-shadow: 0 0 0 1px #fff; }
+    .pin {
+      position: absolute;
+      left: -10px; top: -26px;
+      width: 20px; height: 26px;
+      display: block;
+      filter: drop-shadow(0 1px 1.5px rgba(24, 42, 57, .35));
+    }
     .marker b {
-      position: absolute; left: 14px; top: 50%;
+      position: absolute; left: 12px; top: -15px;
       transform: translateY(-50%);
+      display: flex; align-items: center; gap: 5px;
       font: 600 clamp(.625rem, .45rem + .8cqw, .8125rem)/1 var(--_body-font);
       color: var(--_text);
       white-space: nowrap;
-      padding: 3px 6px;
+      padding: 3px 4px 3px 6px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, .9);
+      background: rgba(255, 255, 255, .92);
     }
-    .marker[data-flip] b { left: auto; right: 14px; }
+    .marker[data-label="left"] b { left: auto; right: 12px; }
+    .marker[data-label="below"] b { left: 0; top: 4px; transform: translateX(-50%); }
+    .marker[data-label="above"] b { left: 0; top: -30px; transform: translate(-50%, -100%); }
+    .zone {
+      font-weight: 700;
+      font-size: .92em;
+      padding: 2px 4px;
+      border-radius: 4px;
+      background: var(--_text);
+      color: #fff;
+    }
+    .zone[data-none] { background: #e5e5e5; color: #415d77; font-weight: 600; }
 
     /* ---------- below the map ---------- */
     .disclaimer {
@@ -226,11 +253,7 @@
       font: 600 1rem/1.3 var(--_body-font);
       display: flex; align-items: center; gap: 8px;
     }
-    .pair h4 i {
-      flex: none; width: 12px; height: 12px; border-radius: 50%;
-      background: var(--_text); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--_text);
-    }
-    .pair[data-pair="b"] h4 i { background: #fff; border: 3px solid var(--_text); box-shadow: none; }
+    .pair h4 svg, .pair dd svg { flex: none; width: 14px; height: 18px; vertical-align: -3px; margin-right: 4px; }
     .pair dl { margin: 0 0 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: .875rem; line-height: 1.4; }
     .pair dt { color: var(--_muted); }
     .pair dd { margin: 0; }
@@ -257,6 +280,11 @@
     .credits { margin: 14px 0 0; font-size: .75rem; line-height: 1.5; color: var(--_muted); }
     .error { padding: 24px; color: var(--_muted); }
   `;
+
+  /* Map pin, 20×26, tip at the bottom centre. Style a = filled, b = outlined. */
+  const PIN = (style, cls = '') => style === 'b'
+    ? `<svg class="${cls}" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1.5C5.3 1.5 2 5 2 9.6c0 5.6 8 14.9 8 14.9s8-9.3 8-14.9C18 5 14.7 1.5 10 1.5z" fill="#fff" stroke="var(--_text)" stroke-width="2.2"/><circle cx="10" cy="9.6" r="3.1" fill="var(--_text)"/></svg>`
+    : `<svg class="${cls}" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1.5C5.3 1.5 2 5 2 9.6c0 5.6 8 14.9 8 14.9s8-9.3 8-14.9C18 5 14.7 1.5 10 1.5z" fill="var(--_text)" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="9.6" r="3.1" fill="#fff"/></svg>`;
 
   const ARROWS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -301,9 +329,42 @@
       const alt = ALT[region];
       const W = view.width, H = view.height;
 
+      // Cities that share a zone are linked: the US pairs share a USDA zone,
+      // the world cities share an exact Köppen code. Each link group gets a
+      // pin style (filled / outlined) and an arc style (solid / dashed).
+      const groupOf = (m) => (region === 'us' ? m.pair : m.koppen);
+      const groups = [...new Set(view.markers.map(groupOf))];
+      const styleOf = (m) => (groups.indexOf(groupOf(m)) % 2 ? 'b' : 'a');
+
       const markers = view.markers.map((m) => `
-        <span class="marker" data-pair="${esc(m.pair)}" ${(m.flip ?? m.x > 0.85) ? 'data-flip' : ''} style="left:${m.x * 100}%;top:${m.y * 100}%">
-          <b>${esc(m.name)}</b></span>`).join('');
+        <span class="marker" data-label="${esc(m.label || (m.x > 0.85 ? 'left' : 'right'))}"
+          data-x="${m.x * 100}" data-usda="${esc(m.usda || '')}" data-koppen="${esc(m.koppen || '')}"
+          style="left:${m.x * 100}%;top:${m.y * 100}%">
+          ${PIN(styleOf(m), 'pin')}
+          <b><span>${esc(m.name)}</span><span class="zone"></span></b></span>`).join('');
+
+      // Put the drag handle at the height farthest from every city label,
+      // so it never sits on top of a zone badge.
+      let handleY = 0.5, best = -1;
+      for (let y = 0.3; y <= 0.9001; y += 0.05) {
+        const gap = Math.min(...view.markers.map((m) => Math.abs(m.y - y)));
+        if (gap > best + 1e-6) { best = gap; handleY = y; }
+      }
+
+      // Arcs: chain each group's cities west to east, bowing upward.
+      const arcs = groups.flatMap((g) => {
+        const ms = view.markers.filter((m) => groupOf(m) === g).sort((a, b) => a.x - b.x);
+        return ms.slice(1).map((m, i) => {
+          const a = ms[i];
+          const x1 = a.x * W, y1 = a.y * H, x2 = m.x * W, y2 = m.y * H;
+          const d = Math.hypot(x2 - x1, y2 - y1);
+          let nx = -(y2 - y1) / d, ny = (x2 - x1) / d;
+          if (ny > 0) { nx = -nx; ny = -ny; }
+          const cx = (x1 + x2) / 2 + nx * d * 0.22, cy = (y1 + y2) / 2 + ny * d * 0.22;
+          const path = `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          return `<path class="halo" d="${path}"/><path class="line" data-style="${styleOf(m)}" d="${path}"/>`;
+        });
+      }).join('');
       const insets = view.insets.map((f) => `
         <div class="inset" style="left:${f.x * 100}%;top:${f.y * 100}%;width:${f.w * 100}%;height:${f.h * 100}%">
           <span>${esc(f.label)}</span></div>`).join('');
@@ -325,12 +386,12 @@
             ? `Only ${withZone.map((m) => `${esc(m.name)} (${esc(m.usda)})`).join(', ')}. The others have no USDA zone.`
             : 'None of these places has a USDA zone.'}</dd>`;
           const byCode = {};
-          ms.forEach((m) => (byCode[m.koppen] ||= []).push(m.name));
-          kRow = `<dt>Köppen</dt><dd>${Object.entries(byCode).map(([code, names]) =>
-            `<strong>${esc(code)}</strong> ${esc(kName[code] || '')}: ${names.map(esc).join(', ')}`).join('<br>')}</dd>`;
+          ms.forEach((m) => (byCode[m.koppen] ||= []).push(m));
+          kRow = `<dt>Köppen</dt><dd>${Object.entries(byCode).map(([code, cms]) =>
+            `${PIN(styleOf(cms[0]))}<strong>${esc(code)}</strong> ${esc(kName[code] || '')}: ${cms.map((m) => esc(m.name)).join(', ')}`).join('<br>')}</dd>`;
         }
         return `<article class="pair" data-pair="${esc(p)}">
-          <h4><i aria-hidden="true"></i>${esc(title)}</h4>
+          <h4>${region === 'us' ? PIN(styleOf(ms[0])) : ''}${esc(title)}</h4>
           <dl>${usdaRow}${kRow}</dl>
           <slot name="caption-${esc(p)}"></slot>
         </article>`;
@@ -352,10 +413,11 @@
             <img class="bottom" src="${base}${region}-koppen.webp" width="${W}" height="${H}" alt="${esc(alt.koppen)}" loading="lazy" decoding="async" draggable="false">
             <img class="top" src="${base}${region}-usda.webp" width="${W}" height="${H}" alt="${esc(alt.usda)}" loading="lazy" decoding="async" draggable="false">
             ${insets}
-            ${markers}
+            <svg class="arcs" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${arcs}</svg>
+            <div aria-hidden="true">${markers}</div>
             <input class="range" type="range" min="0" max="100" step="1" value="${this._pos}"
               aria-label="Compare maps: left of the divider is USDA hardiness zones, right is Köppen climate zones">
-            <div class="divider" aria-hidden="true"><div class="handle">${ARROWS}</div></div>
+            <div class="divider" aria-hidden="true"><div class="handle" style="top:${(handleY * 100).toFixed(1)}%">${ARROWS}</div></div>
           </div>
           <p class="disclaimer"><strong>Not the official USDA Plant Hardiness Zone Map.</strong>
             Recolored and reprojected from USDA/Oregon State 2023 data for comparison.</p>
@@ -376,9 +438,22 @@
       const root = this.shadowRoot;
       const stage = root.querySelector('.stage');
       const range = root.querySelector('.range');
+      const pins = [...root.querySelectorAll('.marker')].map((el) => ({
+        x: Number(el.dataset.x), usda: el.dataset.usda, koppen: el.dataset.koppen,
+        zone: el.querySelector('.zone'), side: null,
+      }));
       const set = (pct) => {
         this._pos = Math.min(100, Math.max(0, pct));
         stage.style.setProperty('--_pos', `${this._pos}%`);
+        // each label shows the zone of the map its pin is currently on
+        for (const p of pins) {
+          const side = p.x < this._pos ? 'usda' : 'koppen';
+          if (side === p.side) continue;
+          p.side = side;
+          const value = side === 'usda' ? p.usda : p.koppen;
+          p.zone.textContent = value || 'no zone';
+          p.zone.toggleAttribute('data-none', !value);
+        }
         if (Number(range.value) !== Math.round(this._pos)) range.value = String(Math.round(this._pos));
         range.setAttribute('aria-valuetext', `${Math.round(this._pos)}% USDA, ${100 - Math.round(this._pos)}% Köppen`);
       };

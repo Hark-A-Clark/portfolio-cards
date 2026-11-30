@@ -43,7 +43,7 @@
     "pair": "a",
     "usda": "9b",
     "koppen": "BWh",
-    "flip": false,
+    "label": "right",
     "x": 0.21129,
     "y": 0.55186
    },
@@ -53,7 +53,7 @@
     "pair": "a",
     "usda": "9b",
     "koppen": "Cfa",
-    "flip": false,
+    "label": "right",
     "x": 0.52375,
     "y": 0.65439
    },
@@ -63,7 +63,7 @@
     "pair": "b",
     "usda": "9a",
     "koppen": "Csb",
-    "flip": false,
+    "label": "right",
     "x": 0.08937,
     "y": 0.04935
    },
@@ -73,7 +73,7 @@
     "pair": "b",
     "usda": "9a",
     "koppen": "Cfa",
-    "flip": true,
+    "label": "left",
     "x": 0.82959,
     "y": 0.53115
    }
@@ -387,7 +387,7 @@
     "pair": "a",
     "usda": "10b",
     "koppen": "Csa",
-    "flip": false,
+    "label": "below",
     "x": 0.1986,
     "y": 0.27405
    },
@@ -397,7 +397,7 @@
     "pair": "a",
     "usda": null,
     "koppen": "Csb",
-    "flip": true,
+    "label": "above",
     "x": 0.31652,
     "y": 0.82858
    },
@@ -407,7 +407,7 @@
     "pair": "a",
     "usda": null,
     "koppen": "Csb",
-    "flip": false,
+    "label": "below",
     "x": 0.54699,
     "y": 0.83538
    },
@@ -417,7 +417,7 @@
     "pair": "a",
     "usda": null,
     "koppen": "Csa",
-    "flip": false,
+    "label": "above",
     "x": 0.79845,
     "y": 0.82003
    },
@@ -427,7 +427,7 @@
     "pair": "a",
     "usda": null,
     "koppen": "Csa",
-    "flip": false,
+    "label": "right",
     "x": 0.53042,
     "y": 0.21511
    }

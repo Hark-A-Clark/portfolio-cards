@@ -444,13 +444,13 @@ CITIES = {
         {'id': 'tucson', 'name': 'Tucson', 'pair': 'a', 'lon': -110.9747, 'lat': 32.2226},
         {'id': 'houston', 'name': 'Houston', 'pair': 'a', 'lon': -95.3698, 'lat': 29.7604},
         {'id': 'seattle', 'name': 'Seattle', 'pair': 'b', 'lon': -122.3321, 'lat': 47.6062},
-        {'id': 'charleston', 'name': 'Charleston', 'pair': 'b', 'flip': True, 'lon': -79.9311, 'lat': 32.7765},
+        {'id': 'charleston', 'name': 'Charleston', 'pair': 'b', 'label': 'left', 'lon': -79.9311, 'lat': 32.7765},
     ],
     'world': [
-        {'id': 'los-angeles', 'name': 'Los Angeles', 'pair': 'a', 'lon': -118.2437, 'lat': 34.0522},
-        {'id': 'valparaiso', 'name': 'Valparaíso', 'pair': 'a', 'flip': True, 'lon': -71.6127, 'lat': -33.0472},
-        {'id': 'cape-town', 'name': 'Cape Town', 'pair': 'a', 'lon': 18.4241, 'lat': -33.9249},
-        {'id': 'perth', 'name': 'Perth', 'pair': 'a', 'lon': 115.8605, 'lat': -31.9505},
+        {'id': 'los-angeles', 'name': 'Los Angeles', 'pair': 'a', 'label': 'below', 'lon': -118.2437, 'lat': 34.0522},
+        {'id': 'valparaiso', 'name': 'Valparaíso', 'pair': 'a', 'label': 'above', 'lon': -71.6127, 'lat': -33.0472},
+        {'id': 'cape-town', 'name': 'Cape Town', 'pair': 'a', 'label': 'below', 'lon': 18.4241, 'lat': -33.9249},
+        {'id': 'perth', 'name': 'Perth', 'pair': 'a', 'label': 'above', 'lon': 115.8605, 'lat': -31.9505},
         {'id': 'rome', 'name': 'Rome', 'pair': 'a', 'lon': 12.4964, 'lat': 41.9028},
     ],
 }
@@ -623,7 +623,7 @@ def main():
                 x, y = p.to_px(np.array([c['lon']]), np.array([c['lat']]))
                 rx, ry, rw, rh = p.rect
                 if rx <= x[0] <= rx + rw and ry <= y[0] <= ry + rh:
-                    markers.append({k: c[k] for k in ('id', 'name', 'pair', 'usda', 'koppen')} | {'flip': c.get('flip', False)} |
+                    markers.append({k: c[k] for k in ('id', 'name', 'pair', 'usda', 'koppen')} | {'label': c.get('label', 'right')} |
                                    {'x': round(float(x[0]) / W, 5), 'y': round(float(y[0]) / H, 5)})
                     break
         layout[view] = {
