@@ -17,7 +17,11 @@ copy = json.loads((ROOT / "private" / "climate-copy.json").read_text())
 
 def element(region, src_base):
     c = copy[region]
-    e = html.escape
+    # Accented letters (ö, í) are written as HTML character codes so the snippet
+    # is plain ASCII: a clipboard or editor that guesses the wrong encoding
+    # can't turn "Köppen" into "K√∂ppen" (this happened with 1.5.0).
+    def e(text):
+        return html.escape(text).encode('ascii', 'xmlcharrefreplace').decode('ascii')
     parts = [f'<climate-compare region="{region}" src-base="{src_base}">',
              f'  <h3 slot="title">{e(c["title"])}</h3>',
              f'  <p slot="intro">{e(c["intro"])}</p>']

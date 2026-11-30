@@ -13,45 +13,27 @@
     "label": "Alaska",
     "x": 0.00625,
     "y": 0.8004676539360873,
-    "w": 0.2875,
+    "w": 0.3875,
     "h": 0.19173811379579112,
     "usda": true
    },
    {
     "id": "hawaii",
     "label": "Hawaii",
-    "x": 0.3,
+    "x": 0.4125,
     "y": 0.8004676539360873,
-    "w": 0.20625,
+    "w": 0.28125,
     "h": 0.19173811379579112,
     "usda": true
    },
    {
-    "id": "pr-usvi",
-    "label": "Puerto Rico & U.S. Virgin Islands",
-    "x": 0.5125,
+    "id": "puerto-rico",
+    "label": "Puerto Rico",
+    "x": 0.7125,
     "y": 0.8004676539360873,
-    "w": 0.2125,
+    "w": 0.28125,
     "h": 0.19173811379579112,
     "usda": true
-   },
-   {
-    "id": "guam-cnmi",
-    "label": "Guam & N. Mariana Islands",
-    "x": 0.73125,
-    "y": 0.8004676539360873,
-    "w": 0.125,
-    "h": 0.19173811379579112,
-    "usda": false
-   },
-   {
-    "id": "am-samoa",
-    "label": "American Samoa",
-    "x": 0.8625,
-    "y": 0.8004676539360873,
-    "w": 0.13125,
-    "h": 0.19173811379579112,
-    "usda": false
    }
   ],
   "markers": [
@@ -233,7 +215,7 @@
     {
      "code": "Af",
      "name": "Rainforest",
-     "share": 0.0123,
+     "share": 0.0399,
      "bg": "#f0fdfa",
      "mark": "#0f766e",
      "texture": "dots-sparse"
@@ -241,7 +223,7 @@
     {
      "code": "Am",
      "name": "Monsoon",
-     "share": 0.0035,
+     "share": 0.0073,
      "bg": "#ccfbf1",
      "mark": "#0f766e",
      "texture": "diag-right"
@@ -249,7 +231,7 @@
     {
      "code": "Aw",
      "name": "Savannah",
-     "share": 0.0046,
+     "share": 0.0096,
      "bg": "#99f6e4",
      "mark": "#0f766e",
      "texture": "none"
@@ -257,7 +239,7 @@
     {
      "code": "BWh",
      "name": "Hot desert",
-     "share": 0.0282,
+     "share": 0.0272,
      "bg": "#fef2f2",
      "mark": "#b91c1c",
      "texture": "none"
@@ -265,7 +247,7 @@
     {
      "code": "BWk",
      "name": "Cold desert",
-     "share": 0.0234,
+     "share": 0.0226,
      "bg": "#fee2e2",
      "mark": "#b91c1c",
      "texture": "diag-left"
@@ -273,7 +255,7 @@
     {
      "code": "BSh",
      "name": "Hot steppe",
-     "share": 0.0201,
+     "share": 0.0194,
      "bg": "#fecaca",
      "mark": "#b91c1c",
      "texture": "horizontal"
@@ -281,7 +263,7 @@
     {
      "code": "BSk",
      "name": "Cold steppe",
-     "share": 0.1965,
+     "share": 0.1897,
      "bg": "#fef2f2",
      "mark": "#b91c1c",
      "texture": "dots-dense"
@@ -289,7 +271,7 @@
     {
      "code": "Csa",
      "name": "Hot-summer Mediterranean",
-     "share": 0.0172,
+     "share": 0.0166,
      "bg": "#faf8f5",
      "mark": "#5c4e40",
      "texture": "vertical"
@@ -297,7 +279,7 @@
     {
      "code": "Csb",
      "name": "Warm-summer Mediterranean",
-     "share": 0.0266,
+     "share": 0.0256,
      "bg": "#f2ede6",
      "mark": "#5c4e40",
      "texture": "cross-hatch"
@@ -305,7 +287,7 @@
     {
      "code": "Cfa",
      "name": "Humid subtropical",
-     "share": 0.2614,
+     "share": 0.2524,
      "bg": "#f2ede6",
      "mark": "#5c4e40",
      "texture": "none"
@@ -313,7 +295,7 @@
     {
      "code": "Cfb",
      "name": "Oceanic",
-     "share": 0.0066,
+     "share": 0.0061,
      "bg": "#e4dbd0",
      "mark": "#5c4e40",
      "texture": "horizontal"
@@ -321,7 +303,7 @@
     {
      "code": "Dsa",
      "name": "Dry-summer continental, hot",
-     "share": 0.0036,
+     "share": 0.0035,
      "bg": "#fffbeb",
      "mark": "#b45309",
      "texture": "grid"
@@ -329,7 +311,7 @@
     {
      "code": "Dsb",
      "name": "Dry-summer continental, warm",
-     "share": 0.0348,
+     "share": 0.0336,
      "bg": "#fef3c7",
      "mark": "#b45309",
      "texture": "cross-hatch"
@@ -337,7 +319,7 @@
     {
      "code": "Dsc",
      "name": "Dry-summer continental, cold",
-     "share": 0.0076,
+     "share": 0.007,
      "bg": "#fde68a",
      "mark": "#b45309",
      "texture": "vertical"
@@ -345,7 +327,7 @@
     {
      "code": "Dwa",
      "name": "Dry-winter continental, hot",
-     "share": 0.0048,
+     "share": 0.0047,
      "bg": "#fcd34d",
      "mark": "#b45309",
      "texture": "horizontal"
@@ -353,7 +335,7 @@
     {
      "code": "Dwb",
      "name": "Dry-winter continental, warm",
-     "share": 0.0025,
+     "share": 0.0024,
      "bg": "#fffbeb",
      "mark": "#b45309",
      "texture": "diag-left"
@@ -361,7 +343,7 @@
     {
      "code": "Dfa",
      "name": "Hot-summer continental",
-     "share": 0.1548,
+     "share": 0.1494,
      "bg": "#fde68a",
      "mark": "#b45309",
      "texture": "diag-right"
@@ -369,7 +351,7 @@
     {
      "code": "Dfb",
      "name": "Warm-summer continental",
-     "share": 0.157,
+     "share": 0.1515,
      "bg": "#fcd34d",
      "mark": "#b45309",
      "texture": "dots-sparse"
@@ -377,7 +359,7 @@
     {
      "code": "Dfc",
      "name": "Subarctic",
-     "share": 0.0294,
+     "share": 0.027,
      "bg": "#fffbeb",
      "mark": "#b45309",
      "texture": "none"
@@ -385,13 +367,13 @@
     {
      "code": "ET",
      "name": "Tundra",
-     "share": 0.0043,
+     "share": 0.0038,
      "bg": "#f0f9ff",
      "mark": "#0369a1",
      "texture": "dots-sparse"
     }
    ],
-   "usdaNoData": true
+   "usdaNoData": false
   }
  },
  "world": {

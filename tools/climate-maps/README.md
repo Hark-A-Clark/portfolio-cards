@@ -17,9 +17,9 @@ The Köppen colors and textures copy Planet A's live map (`zoneRamp.ts`,
 `koppen.tsx`, `renderPatternImage.ts`): each subgroup's light-band fill, a
 step-700 mark in the same hue, and the same 6×6 texture tile.
 
-USDA covers only the 50 states and Puerto Rico. Guam, the Northern Mariana
-Islands, American Samoa and the U.S. Virgin Islands have no USDA data and are
-drawn with the grey "No USDA data" hatch, as is every other country on the world map.
+The US map shows the lower 48 plus insets for Alaska, Hawaii and Puerto Rico,
+the areas the 2023 USDA map covers. On the world map, every place without USDA
+data (including the other US territories) gets the grey "No USDA data" hatch.
 
 ## Run it
 

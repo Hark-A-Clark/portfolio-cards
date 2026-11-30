@@ -94,7 +94,7 @@
       font-size: 1rem !important;
       line-height: 1.55 !important;
       color: var(--_text) !important;
-      max-width: 62ch;
+      max-width: none !important;
     }
 
     /* ---------- the swipe stage ---------- */
@@ -262,8 +262,8 @@
 
   const ALT = {
     us: {
-      usda: 'USDA plant hardiness zones for the United States and its territories, colored by coldest winter temperature. Guam, the Northern Mariana Islands and American Samoa have no USDA zones.',
-      koppen: 'Köppen-Geiger climate zones for the United States and its territories, showing deserts, steppes, Mediterranean, humid subtropical and continental climates.',
+      usda: 'USDA plant hardiness zones for the United States, Alaska, Hawaii and Puerto Rico, colored by coldest winter temperature.',
+      koppen: 'Köppen-Geiger climate zones for the United States, Alaska, Hawaii and Puerto Rico, showing deserts, steppes, Mediterranean, humid subtropical and continental climates.',
     },
     world: {
       usda: 'World map. USDA plant hardiness zones exist only for the United States; every other country is marked as having no USDA data.',
@@ -392,6 +392,9 @@
       // Mouse/pen: press anywhere and drag. Touch: only a horizontal drag
       // moves the divider, so a vertical swipe still scrolls the page.
       let drag = null;
+      // Without this, the browser's own mousedown handling moves focus to the
+      // page after we focus the range, so arrow keys stop working after a drag.
+      stage.addEventListener('mousedown', (e) => e.preventDefault());
       stage.addEventListener('pointerdown', (e) => {
         if (e.button !== 0) return;
         drag = { id: e.pointerId, x: e.clientX, y: e.clientY, active: e.pointerType !== 'touch' };

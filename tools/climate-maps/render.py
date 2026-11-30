@@ -464,16 +464,11 @@ def is_conus(k):
     return k.startswith('US-') and k not in ('US-AK', 'US-HI')
 
 
-# Insets: (id, label, projection, region predicate, fit-point lon filter, frame width)
+# Insets: (id, label, projection, region predicate, fit-point filter, frame width)
 INSETS = [
-    ('alaska', 'Alaska', aea(55, 65, 60, -154), lambda k: k == 'US-AK', lambda lon, lat: (lon < -129) & (lon > -176), 460),
-    ('hawaii', 'Hawaii', aea(19, 21, 20, -157.5), lambda k: k == 'US-HI', None, 330),
-    ('pr-usvi', 'Puerto Rico & U.S. Virgin Islands', aea(17.8, 18.4, 18.1, -66),
-     lambda k: k in ('Puerto Rico', 'United States Virgin Islands'), None, 340),
-    ('guam-cnmi', 'Guam & N. Mariana Islands', aea(13.5, 15, 14.2, 145.3),
-     lambda k: k in ('Guam', 'Northern Mariana Islands'), lambda lon, lat: lat < 15.4, 200),
-    ('am-samoa', 'American Samoa', aea(-14.4, -14.1, -14.25, -170.1), lambda k: k == 'American Samoa',
-     lambda lon, lat: (lon > -171) & (lon < -169.3) & (lat > -14.6), 210),
+    ('alaska', 'Alaska', aea(55, 65, 60, -154), lambda k: k == 'US-AK', lambda lon, lat: (lon < -129) & (lon > -176), 620),
+    ('hawaii', 'Hawaii', aea(19, 21, 20, -157.5), lambda k: k == 'US-HI', None, 450),
+    ('puerto-rico', 'Puerto Rico', aea(17.8, 18.4, 18.1, -66.5), lambda k: k == 'Puerto Rico', None, 450),
 ]
 
 
@@ -490,7 +485,8 @@ def us_panels(topo):
     gap = (W - 2 * M - sum(i[5] for i in INSETS)) / (len(INSETS) - 1)
     for pid, label, proj, pred, lf, w in INSETS:
         flon, flat = feature_points(topo, pred, lf)
-        rect = (int(round(x)), strip_y + label_h, w, map_h)
+        pad = 14  # keep each inset's land off its frame edges
+        rect = (int(round(x)) + pad, strip_y + label_h, w - 2 * pad, map_h - pad)
         p = Panel(pid, proj, rect, flon, flat, label=label, pred=pred)
         p.frame = (int(round(x)), strip_y, w, label_h + map_h)
         panels.append(p)
