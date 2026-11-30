@@ -62,6 +62,7 @@
       --_muted: var(--cc-muted, #415d77);
       --_accent: var(--cc-accent, #007c85);
       --_surface: var(--cc-surface, #ffffff);
+      --_inset: var(--cc-inset-bg, var(--siteBackgroundColor, #eef6f7));
       --_line: var(--cc-line, rgba(24, 42, 57, .14));
       --_heading-font: var(--cc-heading-font, var(--heading-font-font-family, Georgia, serif));
       --_body-font: var(--cc-body-font, var(--body-font-font-family, system-ui, sans-serif));
@@ -243,7 +244,7 @@
     }
     @container (min-width: 720px) { .pairs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .pair {
-      border: 1px solid var(--_line);
+      background: var(--_inset);
       border-radius: 14px;
       padding: 14px 16px;
       min-width: 0;
