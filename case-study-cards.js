@@ -1135,6 +1135,8 @@
     .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .proj-title { display: block; font: 400 1.12rem/1.2 var(--_heading-font); letter-spacing: -0.01em; }
     .proj-company { display: block; margin-top: 4px; color: var(--_card-muted); font-size: 13px; line-height: 1.3; }
+    .proj-text { min-width: 0; }
+    .proj-company .fit { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .go { width: 16px; height: 16px; color: var(--_card-muted); transition: transform .25s ease, color .25s ease; }
     .proj:hover .go { transform: translateX(3px); color: var(--_card-ink); }
     .pill {
@@ -1199,8 +1201,24 @@
         this._checkLocks();
       }, { rootMargin: '600px 0px' });
       this._io.observe(this);
+      this._ro = new ResizeObserver(() => this._fitCompanies());
+      this._ro.observe(this);
+      document.fonts?.ready.then(() => this._fitCompanies()); // widths change once the web fonts arrive
     }
-    disconnectedCallback() { this._mo.disconnect(); this._io?.disconnect(); }
+    disconnectedCallback() { this._mo.disconnect(); this._io?.disconnect(); this._ro?.disconnect(); }
+
+    /* Several companies on one card: show as many as fit on one line, then "+N more" (full list in the tooltip and for screen readers). */
+    _fitCompanies() {
+      this.shadowRoot.querySelectorAll('.proj-company[data-list]').forEach((el) => {
+        const list = JSON.parse(el.dataset.list), fit = el.querySelector('.fit');
+        const room = fit.getBoundingClientRect().width, range = document.createRange();
+        for (let k = list.length; k >= 1; k--) {
+          fit.textContent = list.slice(0, k).join(', ') + (k < list.length ? ` +${list.length - k} more` : '');
+          range.selectNodeContents(fit); // the text's real (sub-pixel) width, so nothing gets cut off mid-word
+          if (range.getBoundingClientRect().width <= room) break;
+        }
+      });
+    }
 
     _remember(path) {
       this._unlocked.add(path);
@@ -1233,7 +1251,8 @@
           const url = new URL(el.href, location.href), path = norm(url.pathname), current = path === here;
           // you can only be reading a password page after entering its password
           if (current && el.hasAttribute('data-protected')) this._remember(path);
-          return { href: el.getAttribute('href'), title: el.textContent.trim(), company: el.dataset.company || '',
+          return { href: el.getAttribute('href'), title: el.textContent.trim(),
+            companies: (el.dataset.company || '').split(';').map((x) => x.trim()).filter(Boolean),
             color: el.dataset.color || '', locked: el.hasAttribute('data-protected'), unlocked: this._unlocked.has(path),
             path, sameOrigin: url.origin === location.origin, current };
         })
@@ -1247,9 +1266,11 @@
           ${projects.length ? `<nav class="projects" aria-labelledby="mp">
             <h2 class="eyebrow" id="mp">${esc(a('heading', 'Projects'))}</h2>
             <ul>${projects.map((p) => `<li><a class="proj${p.current ? ' is-current' : ''}" href="${esc(p.href)}"${p.current ? ' aria-current="page"' : ''}${/^#[0-9a-f]{3,8}$/i.test(p.color) ? ` style="--_c:${p.color}"` : ''}>
-              <span>${p.current || p.locked ? `<span class="proj-tags">${p.current ? `<span class="pill viewing">${esc(a('current-label', 'Viewing'))}</span>` : ''}${p.locked ? (p.unlocked
+              <span class="proj-text">${p.current || p.locked ? `<span class="proj-tags">${p.current ? `<span class="pill viewing">${esc(a('current-label', 'Viewing'))}</span>` : ''}${p.locked ? (p.unlocked
                 ? `<span class="pill unlocked">${FOOTER_ICON.unlock}<span aria-hidden="true">Unlocked</span><span class="sr">Password entered</span></span>`
-                : `<span class="pill locked">${ICON.lock}<span aria-hidden="true">Locked</span><span class="sr">Password protected</span></span>`) : ''}</span>` : ''}<span class="proj-title">${esc(p.title)}</span>${p.company ? `<span class="proj-company">${esc(p.company)}</span>` : ''}</span>
+                : `<span class="pill locked">${ICON.lock}<span aria-hidden="true">Locked</span><span class="sr">Password protected</span></span>`) : ''}</span>` : ''}<span class="proj-title">${esc(p.title)}</span>${p.companies.length > 1
+                ? `<span class="proj-company" data-list="${esc(JSON.stringify(p.companies))}" title="${esc(p.companies.join(', '))}"><span class="fit" aria-hidden="true">${esc(p.companies.join(', '))}</span><span class="sr">${esc(p.companies.join(', '))}</span></span>`
+                : p.companies.length ? `<span class="proj-company">${esc(p.companies[0])}</span>` : ''}</span>
               ${p.current ? '' : `<span class="go">${FOOTER_ICON.arrow}</span>`}</a></li>`).join('')}</ul>
           </nav>` : ''}
           <div class="contact">
@@ -1262,6 +1283,7 @@
             </ul>
           </div>
         </div>`;
+      this._fitCompanies();
     }
   }
 
