@@ -10,10 +10,17 @@
  *     <p slot="caption-b">…</p>   caption for marker pair "b" (US only)
  *   </climate-compare>
  *
- * Attributes: region ("us" | "world"), src-base (folder with layout.json and
- * the .webp images), start (divider position 0–100, default 50),
- * pair-a-title / pair-b-title (caption headings; defaults are built from the
- * marker city names).
+ * Attributes: region ("us" | "world" | "both"), src-base (folder with
+ * layout.json and the .webp images), start (divider position 0–100, default
+ * 50), pair-a-title / pair-b-title (caption headings; defaults are built from
+ * the marker city names).
+ *
+ * region="both" puts the two maps in one card: United States / World tabs,
+ * and a picker for USDA only, Köppen only or Compare (the swipe slider).
+ * Its slots and pair titles carry the region as a prefix (us-title,
+ * us-intro, us-caption-a, world-caption-a, us-pair-a-title…); title and
+ * intro without a prefix go above the tabs. Extra attributes: view
+ * ("usda" | "koppen" | "compare", default usda), start-region ("us" | "world").
  *
  * Theming follows the Squarespace theme variables, like case-study-cards.js.
  */
@@ -82,7 +89,7 @@
       border-radius: var(--_radius);
       padding: clamp(14px, 3.5cqw, 32px);
     }
-    ::slotted([slot="title"]) {
+    ::slotted([slot="title"]), ::slotted([slot$="-title"]) {
       font-family: var(--_heading-font) !important;
       font-weight: 400 !important;
       font-size: clamp(1.35rem, 1rem + 2cqw, 2rem) !important;
@@ -90,7 +97,7 @@
       margin: 0 0 8px !important;
       color: var(--_text) !important;
     }
-    ::slotted([slot="intro"]) {
+    ::slotted([slot="intro"]), ::slotted([slot$="-intro"]) {
       margin: 0 0 18px !important;
       font-size: 1rem !important;
       line-height: 1.55 !important;
@@ -116,11 +123,59 @@
       pointer-events: none;
       -webkit-user-drag: none;
     }
-    .top { clip-path: inset(0 calc(100% - var(--_pos)) 0 0); }
+    .stage { margin-top: 28px; } /* room for pins on cities near the top edge (Seattle) */
+    .top { transition: opacity .3s ease; }
+    .panel[data-mode="compare"] .top { clip-path: inset(0 calc(100% - var(--_pos)) 0 0); }
+    .panel[data-mode="koppen"] .top { opacity: 0; }
+    .panel:not([data-mode="compare"]) .stage { cursor: default; }
+    .panel:not([data-mode="compare"]) .divider,
+    .panel:not([data-mode="compare"]) .sides { display: none; }
+    @media (prefers-reduced-motion: reduce) { .top { transition: none; } }
     .sides {
       display: flex; justify-content: space-between; gap: 8px;
-      margin-bottom: 28px; /* room for pins on cities near the top edge (Seattle) */
+      margin-top: 12px;
     }
+
+    /* ---------- merged view: region tabs + layer picker ---------- */
+    .tabs {
+      display: flex; gap: 4px;
+      border-bottom: 1px solid var(--_line);
+      margin: 0 0 18px;
+    }
+    .tab {
+      appearance: none; background: none; border: 0; margin: 0 0 -1px;
+      padding: 10px 14px;
+      min-height: 44px;
+      font: 600 1rem/1.2 var(--_body-font);
+      color: var(--_muted);
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] { color: var(--_text); border-bottom-color: var(--_accent); }
+    .tab:hover { color: var(--_text); }
+    .tab:focus-visible { outline: 3px solid var(--_accent); outline-offset: -3px; border-radius: 6px 6px 0 0; }
+    .layers {
+      display: inline-flex; flex-wrap: wrap;
+      padding: 3px; gap: 2px;
+      border: 1px solid var(--_line);
+      border-radius: var(--_pill);
+      background: var(--_surface);
+    }
+    .layers label { position: relative; display: flex; }
+    .layers input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .layers label > span {
+      display: block; /* not flex: that would drop the space before .long */
+      padding: 0 14px;
+      border-radius: var(--_pill);
+      font: 600 clamp(.8125rem, .7rem + .4cqw, .9375rem)/40px var(--_body-font);
+      color: var(--_text);
+      white-space: nowrap;
+    }
+    .layers input:checked + span { background: var(--_text); color: #fff; }
+    .layers input:not(:checked):hover + span { background: var(--_inset); }
+    .layers input:focus-visible + span { outline: 3px solid var(--_accent); outline-offset: 2px; }
+    @container (max-width: 440px) { .layers .long { display: none; } .layers label > span { padding: 0 12px; } }
+    .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .side {
       font: 600 clamp(.75rem, .6rem + .6cqw, .875rem)/1.2 var(--_body-font);
       padding: 6px 12px;
@@ -258,7 +313,7 @@
     .pair dl { margin: 0 0 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; font-size: .875rem; line-height: 1.4; }
     .pair dt { color: var(--_muted); }
     .pair dd { margin: 0; }
-    ::slotted([slot^="caption"]) { margin: 0 !important; font-size: .9375rem !important; line-height: 1.5 !important; color: var(--_text) !important; }
+    ::slotted([slot*="caption"]) { margin: 0 !important; font-size: .9375rem !important; line-height: 1.5 !important; color: var(--_text) !important; }
 
     details { margin-top: 18px; border-top: 1px solid var(--_line); padding-top: 12px; }
     summary {
@@ -300,22 +355,37 @@
     },
   };
 
+  const LAYERS = [
+    ['usda', 'USDA<span class="long"> hardiness</span>'],
+    ['koppen', 'Köppen<span class="long"> climate</span>'],
+    ['compare', 'Compare'],
+  ];
+  const REGION_NAME = { us: 'United States', world: 'World' };
+  let uid = 0;
+
   class ClimateCompare extends HTMLElement {
-    static get observedAttributes() { return ['region', 'src-base', 'start']; }
+    static get observedAttributes() { return ['region', 'src-base', 'start', 'view', 'start-region']; }
 
     constructor() {
       super();
       this.attachShadow({ mode: 'open' });
-      this._pos = 50;
+      this._uid = ++uid;
     }
 
     connectedCallback() { this._render(); }
     attributeChangedCallback(_n, a, b) { if (a !== b && this.isConnected) this._render(); }
 
     async _render() {
-      const region = this.getAttribute('region') === 'world' ? 'world' : 'us';
+      const attr = this.getAttribute('region');
+      // region="both" merges the US and world maps into one card with tabs,
+      // and adds a picker: USDA only, Köppen only, or the swipe comparison.
+      const merged = attr === 'both';
+      const regions = merged ? ['us', 'world'] : [attr === 'world' ? 'world' : 'us'];
       const base = new URL(this.getAttribute('src-base') || './media/climate/', document.baseURI).href;
-      this._pos = Math.min(100, Math.max(0, Number(this.getAttribute('start') ?? 50) || 50));
+      const start = Math.min(100, Math.max(0, Number(this.getAttribute('start') ?? 50) || 50));
+      const view = this.getAttribute('view');
+      this._mode = merged ? (['usda', 'koppen', 'compare'].includes(view) ? view : 'usda') : 'compare';
+      this._region = regions.includes(this.getAttribute('start-region')) ? this.getAttribute('start-region') : regions[0];
       const token = (this._token = {});
       let layout;
       try {
@@ -326,9 +396,36 @@
         return;
       }
       if (token !== this._token) return;
+
+      const id = (s) => `cc${this._uid}-${s}`;
+      const tabs = merged ? `
+        <div class="tabs" role="tablist" aria-label="Region">${regions.map((r) => `
+          <button class="tab" type="button" role="tab" id="${id(`tab-${r}`)}" aria-controls="${id(`panel-${r}`)}"
+            data-region="${r}" aria-selected="${r === this._region}" tabindex="${r === this._region ? 0 : -1}">${REGION_NAME[r]}</button>`).join('')}
+        </div>` : '';
+      const panels = regions.map((r) => this._panel(r, layout, base, start, merged, id)).join('');
+
+      this.shadowRoot.innerHTML = `
+        <style>${STYLE}</style>
+        <div class="card">
+          <slot name="title"></slot>
+          <slot name="intro"></slot>
+          ${tabs}
+          ${panels}
+          <p class="credits">Sources: ${esc(layout.credits.usda)} ${esc(layout.credits.koppen)} Boundaries: ${esc(layout.credits.boundaries)}</p>
+        </div>`;
+      this._panels = [...this.shadowRoot.querySelectorAll('.panel')].map((p) => this._wire(p, start));
+      if (merged) this._wireTabs();
+      this._setMode(this._mode);
+      this._showRegion(this._region, false);
+    }
+
+    _panel(region, layout, base, start, merged, id) {
       const view = layout[region];
       const alt = ALT[region];
       const W = view.width, H = view.height;
+      // In the merged card every region's slots carry a prefix: us-title, world-caption-a…
+      const slot = (name) => (merged ? `${region}-${name}` : name);
 
       // Cities that share a zone are linked: the US pairs share a USDA zone,
       // the world cities share an exact Köppen code. Each link group gets a
@@ -374,7 +471,7 @@
       const kName = Object.fromEntries(view.legend.koppen.map((k) => [k.code, k.name]));
       const pairCards = pairs.map((p) => {
         const ms = view.markers.filter((m) => m.pair === p);
-        const title = this.getAttribute(`pair-${p}-title`) ||
+        const title = this.getAttribute(slot(`pair-${p}-title`)) ||
           (region === 'world' ? 'Mediterranean climate twins' : ms.map((m) => m.name).join(' ↔ '));
         let usdaRow, kRow;
         if (region === 'us') {
@@ -394,7 +491,7 @@
         return `<article class="pair" data-pair="${esc(p)}">
           <h4>${region === 'us' ? PIN(styleOf(ms[0])) : ''}${esc(title)}</h4>
           <dl>${usdaRow}${kRow}</dl>
-          <slot name="caption-${esc(p)}"></slot>
+          <slot name="${slot(`caption-${esc(p)}`)}"></slot>
         </article>`;
       }).join('');
 
@@ -404,19 +501,27 @@
       const koppenLegend = view.legend.koppen.map((k) =>
         `<li>${swatch(k.bg, k.mark, k.texture)}<span><strong>${esc(k.code)}</strong> ${esc(k.name)}</span></li>`).join('');
 
-      this.shadowRoot.innerHTML = `
-        <style>${STYLE}</style>
-        <div class="card">
-          <slot name="title"></slot>
-          <slot name="intro"></slot>
+      const picker = merged ? `
+        <div class="layers" role="radiogroup" aria-label="Map to show">${LAYERS.map(([v, label]) => `
+          <label><input type="radio" name="${id(`layer-${region}`)}" value="${v}"><span>${label}</span></label>`).join('')}
+        </div>` : '';
+      const regionSlots = merged ? `<slot name="${slot('title')}"></slot><slot name="${slot('intro')}"></slot>` : '';
+      const panelAttrs = merged
+        ? `id="${id(`panel-${region}`)}" role="tabpanel" aria-labelledby="${id(`tab-${region}`)}"`
+        : '';
+
+      return `
+        <section class="panel" data-region="${region}" data-mode="compare" ${panelAttrs}>
+          ${regionSlots}
+          ${picker}
           <div class="sides" aria-hidden="true"><span class="side left">USDA hardiness</span><span class="side right">Köppen climate</span></div>
-          <div class="stage" style="--_ratio:${W} / ${H}; --_pos:${this._pos}%">
+          <div class="stage" style="--_ratio:${W} / ${H}; --_pos:${start}%">
             <img class="bottom" src="${base}${region}-koppen.webp" width="${W}" height="${H}" alt="${esc(alt.koppen)}" loading="lazy" decoding="async" draggable="false">
             <img class="top" src="${base}${region}-usda.webp" width="${W}" height="${H}" alt="${esc(alt.usda)}" loading="lazy" decoding="async" draggable="false">
             ${insets}
             <svg class="arcs" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${arcs}</svg>
             <div aria-hidden="true">${markers}</div>
-            <input class="range" type="range" min="0" max="100" step="1" value="${this._pos}"
+            <input class="range" type="range" min="0" max="100" step="1" value="${start}"
               aria-label="Compare maps: left of the divider is USDA hardiness zones, right is Köppen climate zones">
             <div class="divider" aria-hidden="true"><div class="handle" style="top:${(handleY * 100).toFixed(1)}%">${ARROWS}</div></div>
           </div>
@@ -430,49 +535,60 @@
               <section class="koppen"><h5>Köppen climate zones on this map</h5><ul>${koppenLegend}</ul></section>
             </div>
           </details>
-          <p class="credits">Sources: ${esc(layout.credits.usda)} ${esc(layout.credits.koppen)} Boundaries: ${esc(layout.credits.boundaries)}</p>
-        </div>`;
-      this._wire();
+        </section>`;
     }
 
-    _wire() {
-      const root = this.shadowRoot;
-      const stage = root.querySelector('.stage');
-      const range = root.querySelector('.range');
-      const pins = [...root.querySelectorAll('.marker')].map((el) => ({
+    /* Wire one panel's stage. Returns a small controller used by _setMode. */
+    _wire(panel, start) {
+      const stage = panel.querySelector('.stage');
+      const range = panel.querySelector('.range');
+      const top = panel.querySelector('img.top');
+      const bottom = panel.querySelector('img.bottom');
+      const pins = [...panel.querySelectorAll('.marker')].map((el) => ({
         x: Number(el.dataset.x), usda: el.dataset.usda, koppen: el.dataset.koppen,
-        zone: el.querySelector('.zone'), side: null,
+        zone: el.querySelector('.zone'), shown: null,
       }));
-      const set = (pct) => {
-        this._pos = Math.min(100, Math.max(0, pct));
-        stage.style.setProperty('--_pos', `${this._pos}%`);
-        // each label shows the zone of the map its pin is currently on
+      let pos = start;
+      const mode = () => panel.dataset.mode;
+
+      // Each label shows the zone of the map its pin is currently on: the
+      // chosen layer, or in compare mode whichever side of the divider it is.
+      const refresh = () => {
         for (const p of pins) {
-          const side = p.x < this._pos ? 'usda' : 'koppen';
-          if (side === p.side) continue;
-          p.side = side;
-          const value = side === 'usda' ? p.usda : p.koppen;
+          const layer = mode() === 'compare' ? (p.x < pos ? 'usda' : 'koppen') : mode();
+          if (layer === p.shown) continue;
+          p.shown = layer;
+          const value = layer === 'usda' ? p.usda : p.koppen;
           p.zone.textContent = value || 'no zone';
           p.zone.toggleAttribute('data-none', !value);
         }
-        if (Number(range.value) !== Math.round(this._pos)) range.value = String(Math.round(this._pos));
-        range.setAttribute('aria-valuetext', `${Math.round(this._pos)}% USDA, ${100 - Math.round(this._pos)}% Köppen`);
+      };
+      const set = (pct) => {
+        pos = Math.min(100, Math.max(0, pct));
+        stage.style.setProperty('--_pos', `${pos}%`);
+        refresh();
+        if (Number(range.value) !== Math.round(pos)) range.value = String(Math.round(pos));
+        range.setAttribute('aria-valuetext', `${Math.round(pos)}% USDA, ${100 - Math.round(pos)}% Köppen`);
       };
       const fromEvent = (e) => {
         const r = stage.getBoundingClientRect();
         return ((e.clientX - r.left) / r.width) * 100;
       };
-      set(this._pos);
+      set(pos);
       range.addEventListener('input', () => set(Number(range.value)));
+
+      panel.querySelectorAll('.layers input').forEach((input) =>
+        input.addEventListener('change', () => input.checked && this._setMode(input.value)));
 
       // Mouse/pen: press anywhere and drag. Touch: only a horizontal drag
       // moves the divider, so a vertical swipe still scrolls the page.
+      // Dragging only applies in compare mode.
       let drag = null;
       // Without this, the browser's own mousedown handling moves focus to the
       // page after we focus the range, so arrow keys stop working after a drag.
-      stage.addEventListener('mousedown', (e) => e.preventDefault());
+      stage.addEventListener('mousedown', (e) => { if (mode() === 'compare') e.preventDefault(); });
       stage.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0) return;
+        if (e.button !== 0 || mode() !== 'compare') return;
         drag = { id: e.pointerId, x: e.clientX, y: e.clientY, active: e.pointerType !== 'touch' };
         if (drag.active) {
           try { stage.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
@@ -500,6 +616,60 @@
       };
       stage.addEventListener('pointerup', end);
       stage.addEventListener('pointercancel', end);
+
+      return {
+        panel,
+        images: [top, bottom],
+        setMode(m) {
+          panel.dataset.mode = m;
+          // the slider only exists (for keyboard and screen readers) when comparing
+          range.hidden = m !== 'compare';
+          // a map that is fully covered isn't announced
+          top.toggleAttribute('aria-hidden', m === 'koppen');
+          bottom.toggleAttribute('aria-hidden', m === 'usda');
+          panel.querySelectorAll('.layers input').forEach((i) => { i.checked = i.value === m; });
+          refresh();
+        },
+      };
+    }
+
+    _setMode(m) {
+      this._mode = m;
+      this._panels.forEach((p) => p.setMode(m));
+    }
+
+    _showRegion(region, focus) {
+      this._region = region;
+      const root = this.shadowRoot;
+      root.querySelectorAll('.tab').forEach((t) => {
+        const on = t.dataset.region === region;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      for (const p of this._panels) p.panel.hidden = p.panel.dataset.region !== region;
+      // Once the visible maps have loaded, fetch the other region's maps too,
+      // so switching tabs doesn't wait on the network.
+      const shown = this._panels.find((p) => !p.panel.hidden);
+      const others = this._panels.filter((p) => p.panel.hidden).flatMap((p) => p.images);
+      if (!others.length) return;
+      const warm = () => others.forEach((img) => { img.loading = 'eager'; });
+      const top = shown.images[0];
+      if (top.complete) setTimeout(warm, 300);
+      else top.addEventListener('load', () => setTimeout(warm, 300), { once: true });
+    }
+
+    _wireTabs() {
+      const tabs = [...this.shadowRoot.querySelectorAll('.tab')];
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => this._showRegion(t.dataset.region, false));
+        t.addEventListener('keydown', (e) => {
+          const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          this._showRegion(tabs[(next + tabs.length) % tabs.length].dataset.region, true);
+        });
+      });
     }
   }
 

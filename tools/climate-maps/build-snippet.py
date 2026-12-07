@@ -15,19 +15,27 @@ CDN = f"https://cdn.jsdelivr.net/gh/Hark-A-Clark/portfolio-cards@{VERSION}"
 copy = json.loads((ROOT / "private" / "climate-copy.json").read_text())
 
 
-def element(region, src_base):
-    c = copy[region]
+def e(text):
     # Accented letters (ö, í) are written as HTML character codes so the snippet
     # is plain ASCII: a clipboard or editor that guesses the wrong encoding
     # can't turn "Köppen" into "K√∂ppen" (this happened with 1.5.0).
-    def e(text):
-        return html.escape(text).encode('ascii', 'xmlcharrefreplace').decode('ascii')
-    parts = [f'<climate-compare region="{region}" src-base="{src_base}">',
-             f'  <h3 slot="title">{e(c["title"])}</h3>',
-             f'  <p slot="intro">{e(c["intro"])}</p>']
+    return html.escape(text).encode('ascii', 'xmlcharrefreplace').decode('ascii')
+
+
+def slots(region, prefix=""):
+    c = copy[region]
+    parts = [f'  <h3 slot="{prefix}title">{e(c["title"])}</h3>',
+             f'  <p slot="{prefix}intro">{e(c["intro"])}</p>']
     for key in ("caption-a", "caption-b"):
         if key in c:
-            parts.append(f'  <p slot="{key}">{e(c[key])}</p>')
+            parts.append(f'  <p slot="{prefix}{key}">{e(c[key])}</p>')
+    return parts
+
+
+def element(src_base):
+    """One card: United States / World tabs and a USDA / Köppen / Compare picker."""
+    parts = [f'<climate-compare region="both" src-base="{src_base}">']
+    parts += slots("us", "us-") + slots("world", "world-")
     parts.append("</climate-compare>")
     return "\n".join(parts)
 
@@ -39,7 +47,7 @@ STYLE = """<style>
 </style>"""
 
 block = "\n".join([STYLE, f'<script src="{CDN}/climate-compare.min.js" defer></script>',
-                   element("us", f"{CDN}/media/climate/"), "", element("world", f"{CDN}/media/climate/")]) + "\n"
+                   element(f"{CDN}/media/climate/")]) + "\n"
 (ROOT / "private" / "squarespace-climate-compare.html").write_text(block)
 
 preview = f"""<!doctype html>
@@ -55,9 +63,7 @@ preview = f"""<!doctype html>
 {STYLE}
 <script src="/climate-compare.js" defer></script>
 </head><body><main class="page">
-{element("us", "/media/climate/")}
-
-{element("world", "/media/climate/")}
+{element("/media/climate/")}
 </main></body></html>
 """
 (ROOT / "private" / "climate-preview.html").write_text(preview)
