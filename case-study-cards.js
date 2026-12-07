@@ -820,7 +820,7 @@
       --_on-muted: rgba(255, 255, 255, .78);
       --_on-line: rgba(255, 255, 255, .2);
       --_on-accent: var(--csc-header-accent, #8fdde3);
-      --_solid: var(--csc-header-solid, min(58cqi, 680px));
+      --_solid: var(--csc-header-solid, min(64cqi, calc(660px + var(--_inset, 0px))));
       display: block;
       container-type: inline-size;
       color: var(--_on);
@@ -841,12 +841,20 @@
       overflow: hidden;
       isolation: isolate;
     }
+    /* full-bleed by default: edge to edge of the window, square corners. Add the contained attribute to keep it inside the block. */
+    :host(:not([contained])) .hero { border-radius: 0; }
     .media { position: absolute; inset: 0; z-index: -2; background: var(--_media-bg); }
     /* the whole demo stays in view, a little smaller than the header, pinned right */
     .media img, .media video {
       position: absolute; inset: 0; width: 100%; height: 100%; display: block;
       object-fit: contain; object-position: right center;
       transform: scale(var(--csc-header-media-scale, .92)); transform-origin: 96% 50%;
+      /* feather the clip's edges into the fill: browsers draw video colours a few shades off the same CSS colour,
+         so a hard edge would show as a faint box */
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent), linear-gradient(to left, transparent, #000 6%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent), linear-gradient(to left, transparent, #000 6%);
+      mask-composite: intersect;
     }
     .media video { opacity: 0; transition: opacity .4s ease; }
     :host([data-playing]) .media video { opacity: 1; }
@@ -886,8 +894,10 @@
     }
 
     .content {
-      width: min(100%, 620px, 58%);
+      /* --_inset: how far the page's content column sits from the window edge, so the text lines up with the rest of the page */
+      width: min(100%, calc(620px + var(--_inset, 0px)), 62%);
       padding: clamp(28px, 4cqi, 52px);
+      padding-inline-start: max(clamp(28px, 4cqi, 52px), var(--_inset, 0px));
       display: flex; flex-direction: column; gap: 18px;
     }
 
@@ -964,13 +974,13 @@
     @container (max-width: 760px) {
       .hero { align-items: flex-end; min-height: 0; background: rgb(var(--_overlay)); }
       .media { inset: 0 0 auto 0; aspect-ratio: 16 / 9; }
-      .media img, .media video { object-fit: cover; object-position: 50% 50%; transform: none; }
+      .media img, .media video { object-fit: cover; object-position: 50% 50%; transform: none; -webkit-mask-image: none; mask-image: none; }
       .scrim {
         background: linear-gradient(180deg,
           rgba(var(--_overlay), .05) 0, rgba(var(--_overlay), .2) 30cqi,
           rgba(var(--_overlay), .95) 54cqi, rgb(var(--_overlay)) 100%);
       }
-      .content { width: 100%; padding: calc(42cqi) 20px 24px; }
+      .content { width: 100%; padding: calc(42cqi) max(20px, var(--_inset, 0px)) 24px; }
       :host([texture~="frosted"]) .blur { --_mask: linear-gradient(180deg, transparent 24cqi, #000 50cqi); }
       :host([texture~="halftone"]) .texture { --_mask: linear-gradient(180deg, transparent 30cqi, #000 37cqi, transparent 44cqi); }
       :host([texture~="grain"]) .texture { --_mask: linear-gradient(180deg, transparent 20cqi, #000 52cqi); }
@@ -987,7 +997,7 @@
   class CaseStudyHeader extends HTMLElement {
     static get observedAttributes() {
       return ['status', 'role', 'duration', 'platforms', 'tools', 'features', 'max-features', 'company',
-        'protected', 'confidential', 'industry', 'feature', 'video', 'poster', 'media-color', 'texture'];
+        'protected', 'confidential', 'industry', 'feature', 'video', 'poster', 'media-color', 'texture', 'contained'];
     }
 
     constructor() {
@@ -1021,9 +1031,28 @@
       this._io = new IntersectionObserver(([e]) => { this._visible = e.isIntersecting; this._sync(); }, { threshold: 0.15 });
       this._io.observe(this);
       mqReduce.addEventListener?.('change', this._onMQ);
+      this._onResize = () => { cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(() => this._bleed()); };
+      addEventListener('resize', this._onResize);
+      this._ro = new ResizeObserver(this._onResize);
+      if (this.parentElement) this._ro.observe(this.parentElement);
+      this._bleed();
     }
-    disconnectedCallback() { this._io?.disconnect(); mqReduce.removeEventListener?.('change', this._onMQ); this._video.pause(); }
-    attributeChangedCallback() { if (this.isConnected) this._render(); }
+    disconnectedCallback() {
+      this._io?.disconnect(); this._ro?.disconnect(); removeEventListener('resize', this._onResize);
+      mqReduce.removeEventListener?.('change', this._onMQ); this._video.pause();
+    }
+
+    /* Full-bleed: stretch from the block to the window edges (without the scrollbar), and remember how far
+       the page's content column is from the edge so the text still lines up with it. */
+    _bleed() {
+      const st = this.style;
+      st.width = ''; st.marginLeft = ''; st.maxWidth = '';
+      if (this.hasAttribute('contained')) { st.removeProperty('--_inset'); return; }
+      const left = this.getBoundingClientRect().left, vw = document.documentElement.clientWidth;
+      st.width = `${vw}px`; st.maxWidth = 'none'; st.marginLeft = `${-left}px`;
+      st.setProperty('--_inset', `${Math.max(0, Math.round(left))}px`);
+    }
+    attributeChangedCallback(name) { if (!this.isConnected) return; if (name === 'contained') this._bleed(); this._render(); }
 
     _list(name, sep) { return (this.getAttribute(name) || '').split(sep).map((s) => s.trim()).filter(Boolean); }
 
