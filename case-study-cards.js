@@ -907,7 +907,8 @@
     /* 2 · project details */
     .details { display: flex; flex-direction: column; gap: 12px; }
     .status { margin: 0 0 -2px; display: flex; }
-    .facts { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, .8fr); gap: 10px 22px; margin: 0; }
+    /* the role can wrap; duration and platforms keep their natural width so dates never break mid-way */
+    .facts { display: grid; grid-template-columns: minmax(0, 1fr) max-content max-content; gap: 10px 28px; margin: 0; }
     .facts > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     dt, .label { color: var(--_on-muted); font: 700 11px/1.2 var(--_body-font); letter-spacing: .09em; text-transform: uppercase; }
     dd { margin: 0; font: 600 .98rem/1.3 var(--_body-font); }
@@ -974,7 +975,7 @@
       :host([texture~="halftone"]) .texture { --_mask: linear-gradient(180deg, transparent 30cqi, #000 37cqi, transparent 44cqi); }
       :host([texture~="grain"]) .texture { --_mask: linear-gradient(180deg, transparent 20cqi, #000 52cqi); }
     }
-    @container (max-width: 520px) { .facts { grid-template-columns: 1fr 1fr; } .facts > div:first-child { grid-column: 1 / -1; } }
+    @container (max-width: 520px) { .facts { grid-template-columns: max-content minmax(0, 1fr); column-gap: 24px; } .facts > div:first-child { grid-column: 1 / -1; } }
 
     @keyframes pulse { 0% { opacity: .9; transform: scale(.6); } 80%, 100% { opacity: 0; transform: scale(1.6); } }
     @media (prefers-reduced-motion: reduce) {
